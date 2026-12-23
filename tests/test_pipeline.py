@@ -95,3 +95,16 @@ class EventTests(unittest.TestCase):
                 processor.consume(None, "unit", queue, "url")
             process.assert_called_once_with(None, "unit", "orders/a b")
         queue.delete_message.assert_not_called()
+
+
+class FinalGateTests(unittest.TestCase):
+    def test_missing_evidence_stops_before_aws(self):
+        import tempfile
+        from pathlib import Path
+        from scripts import verify
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(verify, "ROOT", Path(folder)), \
+                patch.object(verify, "connect") as connect:
+            with self.assertRaisesRegex(ValueError, "Missing inventory_validation"):
+                verify.main()
+            connect.assert_not_called()
