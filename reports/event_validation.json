@@ -1,0 +1,7 @@
+{
+  "transport": "S3 ObjectCreated to SSE-SQS with Python consumer",
+  "malformed_order": {"classification": "review", "seconds_until_observed": 2.7248682280005596},
+  "corrected_order": {"classification": "restricted", "seconds_until_observed": 1.1490998460012634},
+  "probe_removed": true,
+  "source_after_probe": {"unique_keys": 10000, "bytes": 103668300, "expected_digest_matched": true}
+}

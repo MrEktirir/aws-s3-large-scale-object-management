@@ -247,3 +247,5 @@ terraform.rc
 *.pem
 *.key
 !.terraform.lock.hcl
+
+.local-run/
